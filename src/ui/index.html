@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artifact Gallery</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div id="app" class="shell">
+    <!-- Left Sidebar: Simple Artifact List -->
+    <aside class="sidebar" id="sidebar" aria-label="Artifacts list">
+      <div class="sidebar-head">
+        <input id="search-input" class="search-input" type="search" placeholder="Search artifacts…" aria-label="Search artifacts" />
+        <button id="btn-import-zip" class="icon-btn" type="button" data-tip="Import bundle (.zip)" aria-label="Import bundle (.zip)">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7"/><path d="M5.25 6.75 8 9.5l2.75-2.75"/><path d="M2.5 10.75v1.5A1.25 1.25 0 0 0 3.75 13.5h8.5a1.25 1.25 0 0 0 1.25-1.25v-1.5"/></svg>
+        </button>
+        <button id="btn-hide-sidebar" class="icon-btn" type="button" data-tip="Hide side list" aria-label="Hide side list">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.5" width="12.5" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-tabs" role="tablist" aria-label="Filter artifacts">
+        <button id="tab-all" class="seg-tab active" type="button" role="tab" aria-selected="true">All <span id="cnt-all" class="seg-cnt">0</span></button>
+        <button id="tab-saved" class="seg-tab" type="button" role="tab" aria-selected="false">★ Saved <span id="cnt-saved" class="seg-cnt">0</span></button>
+        <button id="btn-export-saved" class="icon-btn hidden" type="button" data-tip="Export all ★ Saved (.zip)" aria-label="Export all Saved (.zip)">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9.5v-7"/><path d="M5.25 5.25 8 2.5l2.75 2.75"/><path d="M2.5 10.75v1.5A1.25 1.25 0 0 0 3.75 13.5h8.5a1.25 1.25 0 0 0 1.25-1.25v-1.5"/></svg>
+        </button>
+      </div>
+
+      <div id="artifact-list" class="artifact-list"></div>
+      <div id="empty-list" class="empty-list hidden">
+        <p id="empty-list-msg">No artifacts found.</p>
+      </div>
+    </aside>
+
+    <!-- Right Reader Pane: Native-style Artifact View -->
+    <main class="reader" id="reader" aria-label="Artifact reader">
+      <header class="reader-bar">
+        <div class="reader-bar-left">
+          <button id="btn-toggle-sidebar" class="icon-btn show-when-collapsed" type="button" data-tip="Show side list" aria-label="Show side list">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.5" width="12.5" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+          </button>
+          <span id="reader-title" class="reader-title">Artifact</span>
+        </div>
+
+        <div class="reader-bar-right">
+          <div id="mode-tabs" class="mode-tabs hidden"></div>
+          <button id="btn-refresh-all" class="icon-btn" type="button" data-tip="Refresh list &amp; content" aria-label="Refresh list and content">
+            <svg class="refresh-svg" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6"/><path d="M13.5 2.75v2.75h-2.75"/></svg>
+          </button>
+          <button id="btn-copy-content" class="icon-btn hidden" type="button" data-tip="Copy content" aria-label="Copy content">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.25" y="5.25" width="8" height="8.5" rx="1.5"/><path d="M3.75 10.75h-.5a1.5 1.5 0 0 1-1.5-1.5v-6a1.5 1.5 0 0 1 1.5-1.5h5.5a1.5 1.5 0 0 1 1.5 1.5v.5"/></svg>
+          </button>
+          <button id="btn-open-external" class="icon-btn hidden" type="button" data-tip="Open external" aria-label="Open external">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 7.5 8.5"/><path d="M12.5 9.25v3a1.25 1.25 0 0 1-1.25 1.25h-7.5A1.25 1.25 0 0 1 2.5 12.25v-7.5A1.25 1.25 0 0 1 3.75 3.5h3"/></svg>
+          </button>
+          <button id="btn-export-doc" class="icon-btn hidden" type="button" data-tip="Export bundle (.zip)" aria-label="Export bundle (.zip)">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9.5v-7"/><path d="M5.25 5.25 8 2.5l2.75 2.75"/><path d="M2.5 10.75v1.5A1.25 1.25 0 0 0 3.75 13.5h8.5a1.25 1.25 0 0 0 1.25-1.25v-1.5"/></svg>
+          </button>
+          <button id="btn-save-star" class="icon-btn hidden" type="button" data-tip="Save artifact" aria-label="Save artifact">☆</button>
+          <button id="btn-delete-doc" class="icon-btn icon-btn-danger hidden" type="button" data-tip="Delete artifact" aria-label="Delete artifact">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.25h11"/><path d="M6 4.25V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.25"/><path d="M4 4.25l.7 8.5a1.2 1.2 0 0 0 1.2 1.1h4.2a1.2 1.2 0 0 0 1.2-1.1l.7-8.5"/></svg>
+          </button>
+        </div>
+        <div id="refresh-bar" class="refresh-bar hidden" aria-hidden="true"></div>
+      </header>
+
+      <div id="reader-body" class="reader-body">
+        <div class="reader-empty">
+          <p>Select an artifact from the list to read.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="modal-card">
+        <h3 id="delete-modal-title" class="modal-title">Delete artifact?</h3>
+        <p id="delete-modal-desc" class="modal-desc"></p>
+        <div class="modal-actions">
+          <button id="btn-cancel-delete" class="modal-btn" type="button">Cancel</button>
+          <button id="btn-confirm-delete" class="modal-btn modal-btn-danger" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fallback Import Path Modal (headless systems without native picker) -->
+    <div id="import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-card">
+        <h3 id="import-modal-title" class="modal-title">Import Artifact Bundle (.zip)</h3>
+        <p class="modal-desc">Enter the full path to an exported <code>.zip</code> bundle file.</p>
+        <input id="import-path-input" class="modal-input" type="text" placeholder="~/Downloads/artifact-bundle.zip" aria-label="Bundle .zip file path" />
+        <div class="modal-actions">
+          <button id="btn-cancel-import" class="modal-btn" type="button">Cancel</button>
+          <button id="btn-confirm-import" class="modal-btn modal-btn-primary" type="button">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>

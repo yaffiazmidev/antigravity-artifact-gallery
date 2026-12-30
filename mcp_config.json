@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gallery": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/server.cjs"
+      ],
+      "env": {
+        "ARTIFACT_GALLERY_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

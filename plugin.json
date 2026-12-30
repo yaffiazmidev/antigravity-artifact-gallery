@@ -1,0 +1,21 @@
+{
+  "name": "artifact-gallery",
+  "displayName": "Artifact Gallery",
+  "version": "1.0.0",
+  "description": "Cross-platform global gallery for browsing, searching, previewing, saving, and exporting/importing Antigravity artifacts across all conversations.",
+  "author": {
+    "name": "yaffiazmidev",
+    "url": "https://github.com/yaffiazmidev"
+  },
+  "homepage": "https://github.com/yaffiazmidev/antigravity-artifact-gallery",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yaffiazmidev/antigravity-artifact-gallery"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the global Artifact Gallery",
+    "Search my saved HTML and Markdown artifacts across all chats",
+    "Find my latest Markdown design docs in the Artifact Gallery"
+  ]
+}
